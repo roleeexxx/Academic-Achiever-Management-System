@@ -1,0 +1,195 @@
+/* === SIDEBAR (Red-Black-White Theme) === */
+.sidebar {
+  width: 220px;
+  background: #000000;
+  color: #ddd;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;       /* stack header, content, footer */
+  transition: width 0.3s ease;
+  z-index: 1000;
+}
+
+/* Scrollbar */
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+.sidebar::-webkit-scrollbar-track { background: #111; }
+
+/* Collapsed state */
+.sidebar.collapsed { width: 70px; }
+.sidebar.collapsed .menu-title,
+.sidebar.collapsed .footer-box,
+.sidebar.collapsed h5 { display: none; }
+.sidebar.collapsed .menu-icon { margin-right: 0; text-align: center; width: 100%; }
+.sidebar.collapsed .menu-item.sub-menu .sub-menu-list { display: none !important; }
+
+/* Sidebar Layout (wraps content + footer) */
+.sidebar .sidebar-layout {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background: #111;
+}
+
+/* Sidebar Header / Logo */
+.sidebar .sidebar-header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+}
+.sidebar .sidebar-header img.react-logo {
+  width: 120px;
+  height: auto;
+  margin-right: 10px;
+}
+.sidebar .sidebar-header a {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Sidebar Content (menu area) */
+.sidebar .sidebar-content {
+  flex-grow: 1;                /* pushes footer down */
+  overflow-y: auto;
+}
+
+/* Menu */
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu-item a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+  color: #ddd;
+  font-size: 0.92rem;
+  transition: all 0.25s ease-in-out;
+  text-decoration: none;
+}
+.menu-item a .menu-icon {
+  font-size: 1.1rem;
+  margin-right: 12px;
+  color: #ff0000;
+  transition: color 0.3s;
+}
+.menu-item a .menu-title { flex-grow: 1; }
+
+/* Hover / Active */
+.menu-item a:hover,
+.menu-item.active > a {
+  background: #ff0000;
+  color: #fff;
+  box-shadow: inset 4px 0 0 #fff;
+}
+.menu-item a:hover .menu-icon,
+.menu-item.active > a .menu-icon { color: #fff; }
+
+/* Submenus */
+.menu-item.sub-menu > .sub-menu-list {
+  display: none;
+  background: #1a1a1a;
+  border-left: 2px solid #ff0000;
+}
+.menu-item.sub-menu.open > .sub-menu-list { display: block; }
+.menu-item.sub-menu > .sub-menu-list .menu-item a {
+  padding-left: 40px;
+  font-size: 0.85rem;
+}
+.menu-item.sub-menu.open > a {
+  background: #ff0000;
+  color: #fff;
+}
+
+/* Sidebar Footer (pinned to bottom) */
+.sidebar-footer {
+  margin-top: auto;             /* pushes footer to bottom */
+  padding: 15px;
+  text-align: center;
+}
+.sidebar-footer .footer-box {
+  background: #ff0000;
+  color: #fff;
+  font-size: 0.8em;
+  padding: 14px 12px;
+  border-radius: 6px;
+  text-align: center;
+}
+.sidebar-footer .footer-box img.react-logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 8px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.sidebar-footer .footer-box a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  margin-top: 5px;
+}
+.sidebar-footer .footer-box span {
+  font-size: 0.85rem;
+  color: #ddd;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ✅ Main Content */
+.main-content {
+  margin-left: 220px;
+  padding: 40px;
+  min-height: 100vh;
+  background: #fdfdfd;
+  transition: margin-left 0.3s ease;
+}
+.sidebar.collapsed ~ .main-content { margin-left: 70px; }
+@media (max-width: 800px) {
+  .main-content { margin-left: 0 !important; padding: 20px; }
+}
+
+/* ✅ Hamburger Toggle */
+.checkboxtoggler {
+  width: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  cursor: pointer;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 2001;
+}
+.line-1, .line-2, .line-3 {
+  background: #ff0000;
+  height: 0.25em;
+  border-radius: 10em;
+  transition-duration: 500ms;
+}
+#toggleChecker { display: none; }
+#toggleChecker:checked + #togglerLable .line-1 {
+  transform: rotate(45deg) translateY(0.5em) translateX(0.5em);
+}
+#toggleChecker:checked + #togglerLable .line-2 {
+  transform: rotate(-45deg) translateY(0) translateX(0.1em);
+}
+#toggleChecker:checked + #togglerLable .line-3 {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ✅ Mobile overlay */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1500;
+}
